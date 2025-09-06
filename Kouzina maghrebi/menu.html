@@ -1,0 +1,230 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kouzina Maghrebi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header with centered logo -->
+  <header>
+    <div class="logo">
+      <img src="images/Logo.jpeg" alt="Kouzina Maghrebi Logo">
+    </div>
+    
+    <!-- Navigation bar -->
+    <nav class="navbar">
+      <a href="menu.html#menu">Menu</a>
+       <a href="index.html#about">About Us</a>
+       <a href="delivery.html#delivery">Delivery</a>
+
+      <a href="reservation.html#reservation"> Table Reservation</a>
+    </nav>
+  </header>
+
+  <main> 
+    <main> 
+  <!-- Best Offers Section -->
+  <section id="best-offers">
+    <div class="menu-container">
+      <h2>Best Offers</h2>
+      <p class="menu-intro">A taste of Morocco in every bite. Explore our traditional favorites, made with love.</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <h3>Chicken Tagine</h3>
+          <p>Slow-cooked with preserved lemon, olives, and Moroccan spices.</p>
+          <span class="price">€16.00</span>
+        </div>
+
+        <div class="menu-item">
+          <h3>Vegetable Couscous</h3>
+          <p>Steamed semolina with tender vegetables and chickpeas.</p>
+          <span class="price">€14.00</span>
+        </div>
+
+        <div class="menu-item">
+          <h3>Lamb Kefta</h3>
+          <p>Grilled meatballs with herbs, served with spiced tomato sauce.</p>
+          <span class="price">€16.50</span>
+        </div>
+
+        <div class="menu-item">
+          <h3>Pastilla</h3>
+          <p>Sweet and savory pie with chicken, almonds, and cinnamon.</p>
+          <span class="price">Small €14 · Medium €15 · Big €17</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Menu Section -->
+  <section id="menu" aria-labelledby="menu-heading">
+    <div class="container">
+      <article class="card menu-card" role="region" aria-label="Restaurant menu">
+        <header class="menu-header">
+          <h2 id="menu-heading">The Menu</h2>
+          <p class="menu-subtitle">Kouzina Maghrebi Restaurant</p>
+        </header>
+
+        <div class="menu-grid">
+          <!-- Drinks -->
+          <section class="menu-group" aria-labelledby="drinks-heading">
+            <h3 id="drinks-heading">Drinks</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">Moroccan Mint Tea (Atay)</span>
+                <span class="item-desc">green tea, fresh mint</span>
+                <span class="price">€9.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Espresso</span>
+                <span class="item-desc">single or double</span>
+                <span class="price">€8.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Café au Lait</span>
+                <span class="item-desc">coffee with steamed milk</span>
+                <span class="price">€9.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Fresh Orange Juice</span>
+                <span class="item-desc">pressed daily</span>
+                <span class="price">€10.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Almond Milkshake (Sharbat Louz)</span>
+                <span class="item-desc">almonds, milk, orange blossom</span>
+                <span class="price">€9.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Still / Sparkling Water</span>
+                <span class="item-desc">chilled</span>
+                <span class="price">€8.00</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Breakfast -->
+          <section class="menu-group" aria-labelledby="breakfast-heading">
+            <h3 id="breakfast-heading">Breakfast</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">Msemen &amp; Baghrir</span>
+                <span class="item-desc">Moroccan flatbread &amp; crêpes, honey &amp; butter</span>
+                <span class="price">€11.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Beldi Omelette</span>
+                <span class="item-desc">tomato, herbs, olives</span>
+                <span class="price">€12.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Khobz Basket</span>
+                <span class="item-desc">assorted breads, olive oil &amp; dips</span>
+                <span class="price">€11.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Amlou Toast</span>
+                <span class="item-desc">argan–almond spread, honey</span>
+                <span class="price">€11.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Seasonal Fruit Plate</span>
+                <span class="item-desc">fresh &amp; dried fruits</span>
+                <span class="price">€12.00</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Famous Moroccan Dishes -->
+          <section class="menu-group" aria-labelledby="moroccan-heading">
+            <h3 id="moroccan-heading">Famous Moroccan Dishes</h3>
+
+            <h4 class="menu-subgroup">Tagines</h4>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">Kefta Tagine</span>
+                <span class="item-desc">beef meatballs &amp; eggs in spiced tomato</span>
+                <span class="price">€15.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Lamb 🐑 Tagine</span>
+                <span class="item-desc">prunes, almonds, sesame</span>
+                <span class="price">€17.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Beef 🐄 Tagine</span>
+                <span class="item-desc">seasonal vegetables &amp; herbs</span>
+                <span class="price">€16.00</span>
+              </li>
+            </ul>
+
+            <h4 class="menu-subgroup">Couscous</h4>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">Couscous with Lamb 🐑</span>
+                <span class="item-desc">seven-vegetable broth</span>
+                <span class="price">€15.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Couscous with Beef 🐄</span>
+                <span class="item-desc">root vegetables &amp; chickpeas</span>
+                <span class="price">€15.00</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Couscous with Chicken</span>
+                <span class="item-desc">caramelized onions &amp; raisins (tfaya)</span>
+                <span class="price">€14.50</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Mixed-Meat Couscous</span>
+                <span class="item-desc">chef’s selection of meats</span>
+                <span class="price">€17.00</span>
+              </li>
+            </ul>
+
+            <h4 class="menu-subgroup">Bastilla</h4>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">Chicken Bastilla</span>
+                <span class="item-desc">filo pastry, almonds, saffron</span>
+                <span class="price">Small €14 · Medium €15 · Big €17</span>
+              </li>
+              <li class="menu-item">
+                <span class="item-name">Seafood Bastilla (Fruits de Mer)</span>
+                <span class="item-desc">prawns, calamari, fish, vermicelli</span>
+                <span class="price">Small €14 · Medium €15 · Big €17</span>
+              </li>
+            </ul>
+
+            <h4 class="menu-subgroup">Grill</h4>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="item-name">“Half Cordero” 🐑 – Mechoui</span>
+                <span class="item-desc">served as raciones</span>
+                <span class="price">1 ración €14 · 2 raciones €15 · 3 raciones €17</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="menu-note" aria-label="menu notes">
+          <p>All dishes are served with house bread. Please ask about allergens.</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+</main>
+</main>
+     
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Kouzina Maghrebi. All rights reserved.
+  </footer>
+
+</body>
+</html>

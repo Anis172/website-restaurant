@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kouzina Maghrebi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header with centered logo -->
+  <header>
+    <div class="logo">
+      <img src="images/Logo.jpeg" alt="Kouzina Maghrebi Logo">
+    </div>
+    
+    <!-- Navigation bar -->
+    <nav class="navbar">
+      <a href="menu.html#menu">Menu</a>
+       <a href="index.html#about">About Us</a>
+       <a href="delivery.html#delivery">Delivery</a>
+
+      <a href="reservation.html#reservation"> Table Reservation</a>
+    </nav>
+  </header>
+
+  <main> 
+   <section id="delivery">
+  <div class="delivery-container">
+
+    <!-- ⬛ Dark overlay intro -->
+    <div class="delivery-intro">
+      <h2>Delivery</h2>
+      <p>
+        Enjoy the flavors of Kouzina Maghrebi from the comfort of your home. 
+        We offer fast, friendly in-house delivery across selected areas.
+      </p>
+    </div>
+
+    <!-- 📦 Delivery details (two-column layout) -->
+    <div class="delivery-info">
+      <div class="info-block">
+        <h3>Delivery Hours</h3>
+        <p>Monday – Sunday: 12:00 PM – 10:00 PM</p>
+      </div>
+      <div class="info-block">
+        <h3>Service Areas</h3>
+        <p>Downtown, Westside, East Park, and nearby neighborhoods within 8km.</p>
+      </div>
+    </div>
+
+    <!-- 📝 Order form -->
+    <form class="delivery-form" action="https://formspree.io/f/your-form-id" method="POST">
+      <h3>Place a Delivery Order</h3>
+
+      <label for="name">Your Name</label>
+      <input id="name" type="text" name="name" placeholder="e.g. Chams Belaouchi" required />
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" name="phone" placeholder="e.g. +34 666-888-999" required />
+
+      <label for="address">Delivery Address</label>
+      <input id="address" type="text" name="address" placeholder="Street, City" required />
+
+      <label for="order">Order Details</label>
+      <textarea id="order" name="order" placeholder="e.g. 2 Chicken Tagines, 1 Couscous" required></textarea>
+
+      <button type="submit" class="btn">Submit Order Request</button>
+    </form>
+
+    <!-- 📞 Contact line -->
+    <p class="delivery-contact">
+      Prefer to call? Reach us at <a href="tel:+1234567890">+34 667-567-890</a>
+    </p>
+
+  </div>
+</section>
+
+</main>
+     
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Kouzina Maghrebi. All rights reserved.
+  </footer>
+
+</body>
+</html>

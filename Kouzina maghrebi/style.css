@@ -1,0 +1,641 @@
+/* -------------------- */
+/* Base & Tokens        */
+/* -------------------- */
+:root{
+  --bg:#f0e9df;          /* soft background */
+  --text:#4a2c2a;        /* rich brown text */
+  --accent:#a0522d;      /* saddle brown */
+  --accent-dark:#843f21; /* darker hover */
+  --heading:#8b4513;     /* headings */
+  --white:#ffffff;
+}
+
+*{margin:0; padding:0; box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* -------------------- */
+/* Logo                 */
+/* -------------------- */
+.logo{ text-align:center; padding:24px 0; }
+.logo img{ max-width:180px; height:auto; }
+
+/* -------------------- */
+/* Navbar               */
+/* -------------------- */
+nav.navbar{
+  display:flex; justify-content:center; align-items:center;
+  gap:16px; flex-wrap:wrap;
+  background:var(--accent); padding:14px 16px;
+}
+
+nav.navbar a{
+  --padY:10px; --padX:18px;
+  background:var(--bg);
+  color:var(--accent);
+  text-decoration:none;
+  padding:var(--padY) var(--padX);
+  border-radius:10px;
+  border:2px solid var(--bg);                 /* higher contrast on bar */
+  font-weight:700;
+  transition:transform .15s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
+  box-shadow:0 1px 0 rgba(0,0,0,.05);
+}
+nav.navbar a:hover{
+  background:var(--accent-dark);
+  color:var(--white);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+/* Keyboard focus visible */
+nav.navbar a:focus-visible{
+  outline:3px solid #ffd08a;
+  outline-offset:2px;
+}
+
+/* Mobile nav spacing */
+@media (max-width:640px){
+  nav.navbar{ gap:10px; }
+  nav.navbar a{ padding:10px 14px; border-radius:8px; }
+}
+
+/* -------------------- */
+/* Sections             */
+/* -------------------- */
+main section{
+  padding:clamp(40px, 6vw, 72px) clamp(16px, 5vw, 40px);
+  max-width:980px;
+  margin:0 auto;
+}
+
+h2{
+  font-size:clamp(1.6rem, 3.2vw, 2.25rem);
+  margin-bottom:16px;
+  color:var(--heading);
+  letter-spacing:.3px;
+}
+
+/* -------------------- */
+/* Footer               */
+/* -------------------- */
+footer{
+  background:var(--accent);
+  color:var(--white);
+  text-align:center;
+  padding:20px 0;
+  margin-top:40px;
+}
+
+/* -------------------- */
+/* About Section (image)*/
+/* -------------------- */
+#about{
+  position:relative;
+  background-image:url('images/aboutus.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:var(--white);
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  /* optional gentle parallax feel without true parallax */
+  background-attachment:scroll;
+}
+
+/* stronger, smoother gradient overlay to guarantee contrast */
+#about::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.65) 0%,
+    rgba(0,0,0,.55) 55%,
+    rgba(0,0,0,.40) 100%
+  );
+}
+
+/* content container above overlay */
+.about-overlay{
+  position:relative;
+  width:min(800px, 92vw);
+  padding:clamp(28px, 5vw, 56px) clamp(20px, 4vw, 32px);
+  border-radius:12px;
+  background:rgba(0,0,0,.25);           /* subtle card to further lift text */
+  backdrop-filter:saturate(110%) blur(1px);
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.about-overlay h2{
+  color:#e6772e;                         /* warm saffron accent */
+  margin-bottom:12px;
+}
+
+.about-overlay p{
+  text-align:left;                       /* easier scanning than justified */
+  font-size:clamp(1rem, 1.5vw, 1.125rem);
+  line-height:1.8;
+}
+
+/* tasteful inline highlight for dish names */
+.about-overlay strong, .about-overlay em{
+  background:rgba(230,119,46,.18);
+  padding:.05em .25em;
+  border-radius:.25rem;
+}
+
+/* -------------------- */
+/* Motion preferences   */
+/* -------------------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+ /* -------------------- */
+/* Delivery Section     */
+/* -------------------- */
+
+#delivery {
+  position: relative;
+  background-image: url('images/food-delivery.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background-attachment: scroll;
+}
+
+#delivery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay for contrast */
+  z-index: 0;
+}
+
+.delivery-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ⬛ Intro Text Box */
+.delivery-intro {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 28px 24px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+.delivery-intro h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #e6772e;
+  margin-bottom: 12px;
+}
+
+.delivery-intro p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* 📦 Info Blocks */
+.delivery-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.info-block {
+  flex: 1 1 280px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.info-block h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color:#e6772e;
+}
+
+ .delivery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;                /* make form narrower */
+  margin: 24px auto 24px 10px;     /* push left (smaller left margin) */
+  background: rgba(240, 233, 223, 0.92);
+  padding: 18px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  color: var(--text);
+}
+.delivery-form h3 {
+  color: var(--heading);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.delivery-form label {
+  font-weight: bold;
+}
+
+.delivery-form input,
+.delivery-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  width: 100%;
+}
+
+.delivery-form textarea {
+  min-height: 100px;
+}
+
+.delivery-form .btn {
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 12px;
+}
+
+.delivery-form .btn:hover {
+  background: var(--accent-dark);
+}
+
+/* 📞 Contact */
+.delivery-contact {
+  margin-top: 24px;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--white);
+}
+
+.delivery-contact a {
+  color: var(--accent);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.delivery-contact a:hover {
+  text-decoration: underline;
+}
+
+/* 🧠 Responsive Layout */
+@media (max-width: 600px) {
+  .delivery-info {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+ /* -------------------- */
+/* Reservation Section   */
+/* -------------------- */
+#reservation {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg); /* fallback bg color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Reservation background image as inline <img> */
+#reservation img.reservation-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+  filter: brightness(0.6); /* darken image for text contrast */
+}
+
+/* Overlay to darken image further if needed */
+#reservation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Content container */
+.reservation-container {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 90%;
+  padding: clamp(32px, 5vw, 48px);
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--white);
+}
+
+/* Heading */
+.reservation-intro h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 16px;
+  color:#e6772e;
+  letter-spacing: 0.3px;
+}
+
+/* Paragraph */
+.reservation-intro p {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  color: var(--white);
+}
+
+/* Form styling */
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.reservation-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--white);
+}
+
+.reservation-form input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.reservation-form input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Submit button */
+.reservation-form .btn {
+  align-self: flex-start;
+  padding: 14px 28px;
+  background-color: var(--accent);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.reservation-form .btn:hover,
+.reservation-form .btn:focus {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Contact alternative */
+.reservation-contact {
+  margin-top: 24px;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.reservation-contact a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reservation-contact a:hover,
+.reservation-contact a:focus {
+  text-decoration: underline;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .reservation-container {
+    padding: 24px 20px;
+  }
+
+  .reservation-form .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+ /* ============================
+   MENU PAGE (Best Offers + The Menu)
+   Assumes your global tokens exist (var(--bg), var(--white), etc.)
+   ============================ */
+
+/* ---------- Best Offers (uses a DIFFERENT background image) ---------- */
+#best-offers {
+  position: relative;
+  background-image: url('images/best-offers.jpeg'); /* put the new photo here */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 72px) 20px;
+  color: var(--white);
+  text-align: center;
+}
+
+#best-offers::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55); /* dark overlay for readability */
+  z-index: 0;
+}
+
+#best-offers .menu-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  border-radius: 14px;
+  padding: 32px 24px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  backdrop-filter: blur(2px);
+}
+
+#best-offers h2 {
+  color: #e6772e;/* saffron accent highlight for offers title */
+  margin-bottom: 12px;
+}
+
+#best-offers .menu-intro {
+  color: var(--white);
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+}
+#menu {
+  position: relative;
+  background-image: url('images/menu-background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 72px) 20px;
+  color: var(--white);
+  text-align: center;
+}
+
+#menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+.container { position: relative; z-index: 1; max-width: 1100px; width: 100%; }
+
+/* Card wrapper for the full menu */
+.menu-card {
+  background: rgba(0,0,0,0.6);
+  border-radius: 14px;
+  padding: 32px 24px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  margin-bottom: 40px;
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Headings ---------- */
+.menu-header h2,
+.menu-container h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #e6772e; /* saffron accent */
+  margin-bottom: 12px;
+}
+
+.menu-subtitle { color: var(--white); margin-bottom: 24px; }
+
+/* ---------- Lists / Grid ---------- */
+.menu-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  text-align: left;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+/* ---------- Individual Item Card ---------- */
+.menu-item {
+  background: rgba(255,255,255,0.08);
+  padding: 18px 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35),
+              0 0 12px rgba(230, 119, 46, 0.35);
+}
+
+.menu-item h3,
+.menu-group h3,
+.menu-subgroup {
+  color: #e6772e;
+  margin-bottom: 6px;
+}
+
+.menu-item p,
+.item-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--white);
+}
+
+.item-name { font-weight: 600; color: var(--white); }
+
+.price {
+  font-weight: 700;
+  color: #ffd08a;
+  margin-top: 4px;
+  transition: color 0.2s ease;
+}
+
+.menu-item:hover .price { color: #ffdf9a; }
+
+/* ---------- Footer note ---------- */
+.menu-note {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: #ffd08a;
+  text-align: center;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 640px) {
+  #best-offers .menu-container,
+  .menu-card { padding: 20px 16px; }
+  .menu-grid { gap: 16px; }
+}

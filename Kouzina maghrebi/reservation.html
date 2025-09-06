@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kouzina Maghrebi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">
+      <img src="images/Logo.jpeg" alt="Kouzina Maghrebi Logo">
+    </div>
+    
+    <!-- Navigation bar -->
+    <nav class="navbar">
+      <a href="menu.html#menu">Menu</a>
+       <a href="index.html#about">About Us</a>
+       <a href="delivery.html#delivery">Delivery</a>
+
+      <a href="reservation.html#reservation">Table Reservation</a>
+    </nav>
+  </header>
+
+  <main> 
+    <section id="reservation">
+  <img src="images/reservation-bg .jpeg" alt="Reservation Table" class="reservation-img" />
+  <div class="reservation-container">
+    <div class="reservation-intro">
+      <h2>Table Reservation</h2>
+      <p>Reserve your table now and experience authentic Moroccan hospitality!</p>
+    </div>
+    <form class="reservation-form"  method="POST">
+      <label for="name">Name</label>
+      <input id="name" type="text" name="name" required />
+      
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required />
+      
+      <label for="date">Date</label>
+      <input id="date" type="date" name="date" required />
+      
+      <label for="time">Time</label>
+      <input id="time" type="time" name="time" required />
+      
+      <label for="guests">Number of Guests</label>
+      <input id="guests" type="number" name="guests" min="1" max="20" required />
+      
+      <button type="submit" class="btn">Reserve Now</button>
+    </form>
+    <p class="reservation-contact">
+      Prefer to call? Reach us at <a href="tel:+1234567890">+34 667-567-890</a>
+    </p>
+  </div>
+</section>
+
+
+</main>
+     
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Kouzina Maghrebi. All rights reserved.
+  </footer>
+
+</body>
+</html>
